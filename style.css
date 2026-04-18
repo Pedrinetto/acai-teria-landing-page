@@ -1,0 +1,1034 @@
+/* ========================================
+   1. IMPORTS & VARIABLES
+   ======================================== */
+/* Importa a fonte 'Poppins' do Google Fonts com diferentes espessuras (400, 500, etc.) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* O :root serve para criar variáveis CSS globais, que podem ser usadas em todo o código */
+:root {
+    --purple-main: #6A0DAD;
+    /* Define a cor roxa principal do tema */
+    --purple-dark: #4B0082;
+    /* Define um tom de roxo mais escuro */
+    --purple-light: #9B30FF;
+    /* Define um tom de roxo mais claro */
+    --orange-main: #FF6600;
+    /* Define a cor laranja principal do tema */
+    --orange-hover: #FF8533;
+    /* Define o laranja mais claro para quando o mouse passar por cima (hover) */
+    --text-dark: #1A1A1A;
+    /* Define a cor escura para os textos principais */
+    --text-light: #F4F4F9;
+    /* Define uma cor clara para textos em fundos escuros */
+    --bg-color: #FAFAFA;
+    /* Define a cor de fundo padrão (um cinza bem clarinho) */
+    --gray-light: #F0F0F5;
+    /* Define um tom de cinza claro para detalhes */
+    --radius-lg: 24px;
+    /* Define um arredondamento de borda grande (para cards) */
+    --radius-md: 16px;
+    /* Define um arredondamento de borda médio */
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+    /* Define uma sombra pequena e suave */
+    --shadow-md: 0 10px 30px rgba(106, 13, 173, 0.1);
+    /* Define uma sombra média, com um leve tom roxo */
+    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+    /* Define uma sombra grande para dar destaque */
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    /* Define uma transição suave para animações (efeito de aceleração) */
+}
+
+/* ========================================
+   2. BASE & RESET
+   ======================================== */
+/* O asterisco (*) seleciona TODOS os elementos da página (Reset de CSS) */
+* {
+    margin: 0;
+    /* Remove as margens externas padrão do navegador */
+    padding: 0;
+    /* Remove os espaçamentos internos padrão do navegador */
+    box-sizing: border-box;
+    /* Faz com que o padding e a borda não aumentem o tamanho total do elemento */
+    font-family: 'Poppins', sans-serif;
+    /* Aplica a fonte Poppins em tudo */
+    scroll-behavior: smooth;
+    /* Deixa a rolagem da página suave ao clicar em links (âncoras) */
+}
+
+/* Regras gerais para o corpo inteiro da página */
+body {
+    background-color: var(--bg-color);
+    /* Aplica a variável de cor de fundo criada no :root */
+    color: var(--text-dark);
+    /* Aplica a variável de cor de texto escuro */
+    line-height: 1.6;
+    /* Aumenta o espaçamento entre as linhas do texto para melhorar a leitura */
+    overflow-x: hidden;
+    /* Esconde qualquer barra de rolagem horizontal (evita que a página "quebre" pros lados) */
+}
+
+/* Seleciona todos os títulos do nível 1 ao 4 */
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 800;
+    /* Deixa a fonte bem grossa (negrito forte) */
+    letter-spacing: -0.5px;
+    /* Junta um pouquinho as letras para um visual mais moderno */
+}
+
+/* ========================================
+   3. COMPONENTS (Buttons & Animations)
+   ======================================== */
+/* Estilos para o botão principal */
+.btn-primary {
+    display: inline-flex;
+    /* Permite colocar ícones e texto lado a lado no botão */
+    align-items: center;
+    /* Centraliza o conteúdo do botão verticalmente */
+    gap: 10px;
+    /* Dá um espaço de 10px entre o ícone e o texto dentro do botão */
+    background-color: var(--orange-main);
+    /* Pinta o fundo com a variável laranja */
+    color: white;
+    /* Deixa o texto do botão branco */
+    padding: 12px 28px;
+    /* Dá espaço interno: 12px em cima/baixo e 28px nas laterais */
+    border: none;
+    /* Remove a borda padrão do botão */
+    border-radius: 50px;
+    /* Arredonda bastante as bordas (formato de pílula) */
+    font-size: 1.1rem;
+    /* Aumenta um pouco o tamanho da letra */
+    font-weight: 600;
+    /* Deixa a letra do botão meio em negrito */
+    cursor: pointer;
+    /* Muda o cursor para a "mãozinha" ao passar por cima */
+    text-decoration: none;
+    /* Tira o sublinhado caso o botão seja um link <a> */
+    transition: var(--transition);
+    /* Aplica a animação suave criada lá no :root */
+    box-shadow: 0 4px 15px rgba(255, 102, 0, 0.4);
+    /* Cria uma sombra laranja ao redor do botão */
+}
+
+/* Efeito quando o mouse passa por cima do botão principal */
+.btn-primary:hover {
+    transform: translateY(-3px);
+    /* Faz o botão "subir" 3 pixels na tela */
+    box-shadow: 0 8px 25px rgba(255, 102, 0, 0.5);
+    /* Aumenta a sombra para dar a ilusão de que ele subiu */
+}
+
+/* Botão específico do WhatsApp */
+.whatsapp-btn {
+    background-color: #25D366;
+    /* Cor verde oficial do WhatsApp */
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    /* Sombra verde */
+}
+
+/* Efeito hover do botão do WhatsApp */
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    /* Verde mais escuro do WhatsApp */
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+    /* Aumenta a sombra verde */
+}
+
+/* Botão específico do iFood */
+.ifood-btn {
+    background-color: #EA1D2C;
+    /* Cor vermelha oficial do iFood */
+    box-shadow: 0 4px 15px rgba(234, 29, 44, 0.4);
+    /* Sombra vermelha */
+}
+
+/* Efeito hover do botão do iFood */
+.ifood-btn:hover {
+    background-color: #C71A22;
+    /* Vermelho mais escuro */
+    box-shadow: 0 8px 25px rgba(234, 29, 44, 0.6);
+    /* Aumenta a sombra vermelha */
+}
+
+/* Classe para adicionar um efeito de pulsação (tipo um coração batendo) */
+.pulse {
+    animation: pulse-animation 2s infinite;
+    /* Chama a animação 'pulse-animation', dura 2s e repete infinitamente */
+}
+
+/* Define como a animação de pulso funciona quadro a quadro */
+@keyframes pulse-animation {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+        /* Começa com uma sombra pequena e forte */
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+        /* A sombra expande 15px e fica transparente (some) */
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        /* Retorna ao estado invisível para recomeçar */
+    }
+}
+
+/* ========================================
+   4. HEADER & LOGO
+   ======================================== */
+/* Barra de navegação superior */
+.navbar {
+    position: fixed;
+    /* Fixa a barra no topo, ela acompanha a rolagem da página */
+    top: 0;
+    /* Cola a barra exatamente no limite superior da tela */
+    width: 100%;
+    /* Faz a barra ocupar toda a largura da tela */
+    display: flex;
+    /* Usa Flexbox para organizar logo e links */
+    flex-direction: column;
+    /* Coloca os itens um embaixo do outro (Logo em cima, menu embaixo) */
+    justify-content: center;
+    /* Centraliza os itens horizontalmente */
+    align-items: center;
+    /* Centraliza os itens verticalmente */
+    gap: 15px;
+    /* Dá um espaço de 15px entre a logo e o menu */
+    padding: 15px 5%;
+    /* Espaço interno: 15px em cima/baixo e 5% da tela nas laterais */
+    background: rgba(106, 13, 173, 0.95);
+    /* Fundo roxo com 95% de opacidade (levemente transparente) */
+    backdrop-filter: blur(10px);
+    /* Cria o efeito de vidro fosco no fundo (desfoca o que passa por trás) */
+    -webkit-backdrop-filter: blur(10px);
+    /* Mesmo efeito de vidro fosco, mas para funcionar em navegadores Safari/Apple */
+    color: var(--text-light);
+    /* Cor do texto clara */
+    box-shadow: var(--shadow-sm);
+    /* Aplica uma sombra leve embaixo da barra */
+    z-index: 1000;
+    /* Garante que a barra fique por cima de todos os outros elementos da página */
+    transition: var(--transition);
+    /* Transição suave caso a barra mude de tamanho/cor via JS depois */
+}
+
+/* Configuração da imagem do logotipo no cabeçalho */
+.logo img {
+    height: 50px;
+    /* Trava a altura da logo em 50px */
+    cursor: pointer;
+    /* Cursor de mãozinha */
+    transition: var(--transition);
+    /* Efeito suave para quando passar o mouse */
+}
+
+/* Efeito ao passar o mouse na logo do cabeçalho */
+.logo img:hover {
+    transform: scale(1.05);
+    /* Aumenta a logo em 5% */
+}
+
+/* Lista de links do menu */
+.nav-links {
+    display: flex;
+    /* Coloca os links um ao lado do outro */
+    gap: 30px;
+    /* Dá um espaço de 30px entre cada link */
+    list-style: none;
+    /* Remove as bolinhas da lista (<li>) */
+}
+
+/* Estilo de cada link do menu */
+.nav-links a {
+    position: relative;
+    /* Necessário para o efeito da linha embaixo (::after) funcionar corretamente */
+    color: rgba(255, 255, 255, 0.9);
+    /* Branco levemente transparente */
+    text-decoration: none;
+    /* Tira o sublinhado padrão dos links */
+    font-weight: 500;
+    /* Peso da fonte médio */
+    font-size: 1rem;
+    /* Tamanho padrão da fonte */
+    transition: var(--transition);
+    /* Transição suave */
+}
+
+/* Cria uma linha invisível embaixo de cada link (Efeito de hover) */
+.nav-links a::after {
+    content: '';
+    /* Elemento vazio, serve só para visual */
+    position: absolute;
+    /* Posiciona em relação ao link */
+    bottom: -4px;
+    /* Desce a linha 4px para baixo do texto */
+    left: 0;
+    /* Começa da esquerda */
+    width: 0;
+    /* Largura inicial é zero (invisível) */
+    height: 2px;
+    /* Altura (espessura) da linha */
+    background-color: var(--orange-main);
+    /* Cor da linha é laranja */
+    transition: var(--transition);
+    /* Faz a linha crescer suavemente */
+}
+
+/* Quando passa o mouse no link, a linha cresce */
+.nav-links a:hover::after {
+    width: 100%;
+    /* A linha passa a ocupar 100% da largura da palavra */
+}
+
+/* Quando passa o mouse, o texto fica 100% branco */
+.nav-links a:hover {
+    color: white;
+}
+
+/* Botão de menu hamburguer para celular (escondido no PC) */
+.mobile-menu-toggle {
+    display: none;
+    /* Fica oculto em telas grandes */
+    font-size: 1.5rem;
+    /* Tamanho do ícone */
+    color: white;
+    /* Cor branca */
+    cursor: pointer;
+    /* Cursor de mãozinha */
+}
+
+/* ========================================
+   5. HERO SECTION
+   ======================================== */
+/* Seção principal inicial (Primeira coisa que o usuário vê) */
+.hero {
+    position: relative;
+    /* Para segurar as bolhas flutuantes criadas com ::before e ::after */
+    display: flex;
+    /* Flexbox para colocar o texto de um lado e a imagem de outro */
+    justify-content: space-between;
+    /* Empurra um item para a esquerda e outro para a direita */
+    align-items: center;
+    /* Centraliza verticalmente o texto e a imagem */
+    min-height: 90vh;
+    /* Ocupa pelo menos 90% da altura da tela (Viewport Height) */
+    padding: 140px 5% 80px;
+    /* Muito espaço em cima por causa da navbar fixa, laterais 5%, e baixo 80px */
+    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-main) 100%);
+    /* Fundo em degradê roxo */
+    color: white;
+    /* Texto branco */
+    overflow: hidden;
+    /* Esconde qualquer bolha de animação que saia da área da seção */
+}
+
+/* Elementos decorativos (bolhas de luz flutuantes) de fundo da Hero */
+.hero::before,
+.hero::after {
+    content: '';
+    /* Elementos visuais vazios */
+    position: absolute;
+    /* Flutuam soltos pelo fundo */
+    border-radius: 50%;
+    /* Transforma eles em círculos perfeitos */
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    /* Degradê branco quase transparente */
+    animation: float 10s infinite ease-in-out alternate;
+    /* Inicia a animação 'float', vai e volta em 10s */
+}
+
+/* Bolha decorativa 1 (Canto superior esquerdo) */
+.hero::before {
+    width: 400px;
+    /* Largura */
+    height: 400px;
+    /* Altura */
+    top: -100px;
+    /* Posiciona fora da tela para cima */
+    left: -100px;
+    /* Posiciona fora da tela para esquerda */
+}
+
+/* Bolha decorativa 2 (Canto inferior direito) */
+.hero::after {
+    width: 300px;
+    /* Largura */
+    height: 300px;
+    /* Altura */
+    bottom: -50px;
+    /* Posiciona um pouco fora da tela para baixo */
+    right: 30vw;
+    /* Posiciona a 30% da largura da tela vindo da direita */
+    animation-delay: 2s;
+    /* Atraso de 2s para as bolhas não se moverem exatamente iguais */
+}
+
+/* Animação que faz as bolhas flutuarem */
+@keyframes float {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        /* Posição inicial */
+    }
+
+    100% {
+        transform: translate(30px, 30px) rotate(10deg);
+        /* Move 30px para os lados e gira um pouco */
+    }
+}
+
+/* Caixa que segura os textos do Hero */
+.hero-content {
+    flex: 1;
+    /* Faz a caixa crescer para ocupar o espaço disponível */
+    max-width: 600px;
+    /* Limita a largura do texto para não ficar muito comprido e ruim de ler */
+    z-index: 2;
+    /* Coloca o texto na frente das bolhas animadas do fundo */
+}
+
+/* Logo exclusiva para versão mobile (escondida no PC) */
+.hero-logo {
+    display: none;
+    /* Escondida por padrão */
+}
+
+/* Etiqueta (ex: "Novo sabor", "O melhor da cidade") */
+.badge {
+    display: inline-block;
+    /* Ocupa só o espaço do conteúdo */
+    padding: 6px 16px;
+    /* Espaçamento interno */
+    background: rgba(255, 255, 255, 0.2);
+    /* Fundo branco transparente */
+    border-radius: 20px;
+    /* Bordas arredondadas */
+    font-size: 0.9rem;
+    /* Letra menorzinha */
+    font-weight: 500;
+    /* Peso médio */
+    margin-bottom: 20px;
+    /* Espaço para baixo */
+    backdrop-filter: blur(5px);
+    /* Efeito vidro fosco no badge */
+}
+
+/* Título principal gigante (H2 da Hero) */
+.hero-content h2 {
+    font-size: 4rem;
+    /* Letra muito grande */
+    line-height: 1.1;
+    /* Texto mais junto verticalmente */
+    margin-bottom: 20px;
+    /* Espaço para baixo */
+}
+
+/* Palavra em destaque dentro do título gigante */
+.hero-content h2 span {
+    color: var(--orange-main);
+    /* Fica laranja */
+    text-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+    /* Dá um brilho/sombra laranja na palavra */
+}
+
+/* Subtítulo (parágrafo da Hero) */
+.hero-content p {
+    font-size: 1.1rem;
+    /* Tamanho médio */
+    font-weight: 400;
+    /* Espessura normal */
+    margin-bottom: 40px;
+    /* Muito espaço para desgrudar dos botões */
+    opacity: 0.9;
+    /* Deixa o branco levemente transparente para não brigar com o título */
+}
+
+/* Caixa que segura os botões da Hero */
+.hero-buttons {
+    display: flex;
+    /* Coloca os botões lado a lado */
+    align-items: center;
+    /* Alinha eles verticalmente */
+    gap: 24px;
+    /* Espaço de 24px entre um botão e outro */
+}
+
+/* Caixa da imagem principal (Copo de açaí) */
+.hero-image {
+    flex: 1;
+    /* Ocupa metade da tela junto com o texto */
+    display: flex;
+    /* Flexbox para ajudar na centralização da imagem */
+    justify-content: center;
+    /* Centraliza horizontalmente */
+    position: relative;
+    /* Necessário para z-index funcionar */
+    z-index: 2;
+    /* Coloca a imagem na frente das bolhas de fundo */
+}
+
+/* Caixa que envolve o copo para dar um tamanho e efeito legal */
+.logo-wrapper {
+    position: relative;
+    /* Para conter as animações internas */
+    display: flex;
+    /* Flexbox */
+    justify-content: center;
+    /* Centraliza a imagem */
+    align-items: center;
+    /* Centraliza a imagem */
+    width: 450px;
+    /* Largura do círculo/caixa do copo */
+    height: 450px;
+    /* Altura do círculo/caixa do copo */
+}
+
+/* Imagem do copo em si */
+.center-logo {
+    width: 100%;
+    /* Ocupa todo o espaço da logo-wrapper */
+    height: 100%;
+    /* Ocupa todo o espaço da logo-wrapper */
+    object-fit: contain;
+    /* Garante que a imagem não seja esticada/deformada */
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+    /* Cria uma sombra realista no copo (contornando ele) */
+    transition: var(--transition);
+    /* Transição para o hover */
+    animation: bounce-logo 4s infinite ease-in-out alternate;
+    /* Anima o copo flutuando de cima para baixo */
+}
+
+/* Animação do copo flutuando */
+@keyframes bounce-logo {
+    0% {
+        transform: translateY(0);
+        /* Posição normal */
+    }
+
+    100% {
+        transform: translateY(-20px);
+        /* Sobe 20px */
+    }
+}
+
+/* Quando passa o mouse na caixa da imagem, o copo para de pular e aumenta de tamanho */
+.logo-wrapper:hover .center-logo {
+    transform: scale(1.05);
+    /* Aumenta 5% */
+    animation-play-state: paused;
+    /* Pausa a animação de flutuar */
+}
+
+/* ========================================
+   6. WAVES DIVIDER
+   ======================================== */
+/* Contêiner do divisor em formato de onda (SVG geralmente) */
+.wave-divider {
+    position: relative;
+    /* Para posicionar o SVG interno */
+    top: -5px;
+    /* Sobe um pouquinho para colar perfeitamente na seção de cima sem deixar linha branca */
+    width: 100%;
+    /* Ocupa a tela toda de largura */
+    height: 70px;
+    /* Altura da onda */
+    background: var(--bg-color);
+    /* O fundo atrás da onda é a cor da próxima seção */
+    overflow: hidden;
+    /* Esconde se sobrar onda pros lados */
+    line-height: 0;
+    /* Remove espaços brancos que podem aparecer embaixo de imagens/SVGs */
+}
+
+/* O código SVG da onda propriamente dita */
+.wave-divider svg {
+    position: absolute;
+    /* Para ficar em cima do background do divider */
+    display: block;
+    /* Remove margens invisíveis */
+    width: calc(130% + 1.3px);
+    /* Faz a onda passar um pouco da tela para não cortar feio nas bordas */
+    height: 100px;
+    /* Altura do desenho da onda */
+    transform: rotateY(180deg);
+    /* Vira a onda ao contrário horizontalmente (espelhado) */
+}
+
+/* Cor do preenchimento do desenho da onda */
+.wave-divider .shape-fill {
+    fill: var(--purple-main);
+    /* Preenche a onda com o roxo da seção de cima (Hero) */
+}
+
+/* ========================================
+   7. PRESENTATION SECTION (Sobre)
+   ======================================== */
+/* Seção que explica por que a loja é boa */
+.presentation-section {
+    padding: 80px 5%;
+    /* Espaçamento interno grande em cima/baixo e 5% nas laterais */
+    background-color: var(--bg-color);
+    /* Fundo cinza clarinho */
+}
+
+/* Caixa que segura os textos e os "cards" de benefícios */
+.presentation-content {
+    display: flex;
+    /* Coloca os textos e os cards lado a lado */
+    align-items: center;
+    /* Alinha eles verticalmente */
+    gap: 60px;
+    /* Dá um espaço grande de 60px entre o texto e a área de cards */
+    max-width: 1200px;
+    /* Limita a largura em telas muito grandes (ex: Monitores ultrawide) */
+    margin: 0 auto;
+    /* Centraliza a caixa inteira no meio da tela */
+}
+
+/* Caixa exclusiva para os textos da apresentação */
+.presentation-text {
+    flex: 1;
+    /* Ocupa metade do espaço */
+}
+
+/* Título principal do sobre */
+.presentation-text h3 {
+    font-size: 2.8rem;
+    /* Letra bem grande */
+    color: var(--purple-dark);
+    /* Cor roxa escura */
+    margin-bottom: 25px;
+    /* Espaço para baixo */
+    line-height: 1.2;
+    /* Junta um pouco as linhas */
+}
+
+/* Palavra em destaque no título do sobre */
+.presentation-text h3 span {
+    color: var(--orange-main);
+    /* Fica laranja */
+}
+
+/* Parágrafos da apresentação */
+.presentation-text p {
+    font-size: 1.15rem;
+    /* Letra com boa leitura */
+    color: #555;
+    /* Cinza médio, não agride os olhos */
+    margin-bottom: 20px;
+    /* Espaço para os parágrafos não grudarem */
+    line-height: 1.8;
+    /* Aumenta bem o espaçamento entre linhas (respiração na leitura) */
+}
+
+/* Caixa que segura os cards de características (ex: Entrega rápida, Ingredientes premium) */
+.presentation-features {
+    flex: 1;
+    /* Ocupa a outra metade do espaço */
+    display: flex;
+    /* Flexbox */
+    flex-direction: column;
+    /* Coloca um card embaixo do outro */
+    gap: 20px;
+    /* Espaçamento de 20px entre os cards */
+}
+
+/* Estilo de cada caixinha/card de benefício */
+.feature-card {
+    padding: 30px;
+    /* Espaçamento interno bom */
+    background: white;
+    /* Fundo branco para destacar no fundo cinza */
+    border-radius: var(--radius-lg);
+    /* Bordas bem arredondadas */
+    border-left: 5px solid var(--purple-main);
+    /* Cria uma barra/linha grossa roxa na lateral esquerda do card */
+    box-shadow: var(--shadow-sm);
+    /* Sombreado leve */
+    transition: var(--transition);
+    /* Transição pro efeito de hover */
+}
+
+/* Efeito ao passar o mouse no card de benefício */
+.feature-card:hover {
+    transform: translateX(10px);
+    /* Faz o card deslizar 10px para a direita */
+    border-left-color: var(--orange-main);
+    /* A barra lateral muda de roxo para laranja */
+    box-shadow: var(--shadow-md);
+    /* A sombra fica mais forte */
+}
+
+/* Ícone dentro do card */
+.feature-card i {
+    font-size: 2rem;
+    /* Ícone grande */
+    color: var(--purple-main);
+    /* Ícone roxo */
+    margin-bottom: 15px;
+    /* Espaço abaixo do ícone */
+}
+
+/* Título de dentro do card */
+.feature-card h4 {
+    font-size: 1.3rem;
+    /* Tamanho médio */
+    color: var(--text-dark);
+    /* Escuro */
+    margin-bottom: 10px;
+    /* Espaço embaixo */
+}
+
+/* Textinho explicativo do card */
+.feature-card p {
+    color: #666;
+    /* Cor cinza, mais leve que o título */
+}
+
+/* ========================================
+   8. INFO SECTION (Local e Horário)
+   ======================================== */
+/* Seção com endereço e horários */
+.info-section {
+    padding: 80px 5%;
+    /* Espaçamentos generosos */
+    background-color: white;
+    /* Fundo branco pra contrastar com a seção de cima */
+}
+
+/* Caixa que segura as informações */
+.info-container {
+    display: flex;
+    /* Organiza lado a lado */
+    justify-content: center;
+    /* Centraliza */
+    flex-wrap: wrap;
+    /* Se a tela for pequena, joga o card da direita pra baixo automaticamente */
+    gap: 40px;
+    /* Espaço de 40px entre os cards */
+    max-width: 1000px;
+    /* Limite de largura */
+    margin: 0 auto;
+    /* Centraliza o contêiner todo na tela */
+}
+
+/* Estilo das caixas de endereço e hora (estilo de "vidro") */
+.glass-effect {
+    position: relative;
+    /* Base para elementos filhos */
+    flex: 1;
+    /* Faz as caixas terem larguras iguais se puderem */
+    min-width: 300px;
+    /* Impede que a caixa fique muito espremida, forçando a quebrar de linha se a tela for menor que isso */
+    padding: 40px 30px;
+    /* Espaço interno */
+    background: var(--bg-color);
+    /* Fundo cinza claro */
+    border: 1px solid rgba(106, 13, 173, 0.05);
+    /* Bordinha fininha e quase transparente roxa */
+    border-radius: var(--radius-lg);
+    /* Arredondamento grande */
+    text-align: center;
+    /* Centraliza todo o texto dentro do card */
+    box-shadow: var(--shadow-sm);
+    /* Sombra suave */
+    transition: var(--transition);
+    /* Efeito suave */
+    overflow: hidden;
+    /* Corta o que passar das bordas */
+}
+
+/* Efeito ao passar o mouse nas caixas de info */
+.glass-effect:hover {
+    transform: translateY(-10px);
+    /* Levanta o card */
+    border-color: rgba(106, 13, 173, 0.2);
+    /* A bordinha fica mais forte/visível */
+    box-shadow: var(--shadow-md);
+    /* A sombra aumenta */
+}
+
+/* Círculo que guarda os ícones (📍 ou ⏰) */
+.icon-circle {
+    display: flex;
+    /* Usado para poder centralizar o ícone no meio exato da bola */
+    justify-content: center;
+    /* Centraliza na horizontal */
+    align-items: center;
+    /* Centraliza na vertical */
+    width: 80px;
+    /* Largura da bola */
+    height: 80px;
+    /* Altura da bola */
+    margin: 0 auto 20px;
+    /* margem: (0=cima) (auto=centraliza nas laterais) (20px=baixo) */
+    background: var(--purple-light);
+    /* Fundo roxo claro */
+    color: white;
+    /* Ícone branco */
+    font-size: 2rem;
+    /* Ícone grande */
+    border-radius: 50%;
+    /* Faz o quadrado virar círculo */
+    box-shadow: 0 10px 20px rgba(155, 48, 255, 0.3);
+    /* Sombra roxa no círculo do ícone */
+}
+
+/* Títulos do info box (ex: "Retire no Local") */
+.info-box h4 {
+    font-size: 1.4rem;
+    color: var(--purple-dark);
+    margin-bottom: 15px;
+}
+
+/* Textos da info box */
+.info-box p {
+    font-size: 1.05rem;
+    color: #666;
+    margin-bottom: 8px;
+    /* Dá pouco espaço entre os parágrafos para parecerem um bloco de texto contínuo */
+}
+
+/* Destaques (ex: Ribeirão Preto) */
+.info-box .highlight {
+    font-size: 1.1rem;
+    font-weight: 800;
+    /* Super negrito */
+    color: var(--purple-main);
+    /* Cor roxa chamativa */
+    margin-top: 15px;
+    /* Afasta dos textos de cima */
+}
+
+/* Horário de funcionamento grande */
+.info-box .time {
+    font-size: 1.5rem;
+    /* Fica maior */
+    font-weight: 800;
+    /* Negrito máximo */
+    color: var(--text-dark);
+    /* Preto forte */
+}
+
+/* ========================================
+   9. FOOTER
+   ======================================== */
+/* Rodapé completo do site */
+footer {
+    padding: 60px 20px 20px;
+    /* Espaço bem grande no topo, menorzinho embaixo */
+    background-color: var(--purple-dark);
+    /* Fundo roxão escuro */
+    color: var(--text-light);
+    /* Texto branco */
+    text-align: center;
+    /* Tudo centralizado */
+}
+
+/* Logo lá no rodapé */
+.footer-logo {
+    height: 100px;
+    /* Logo grande */
+    margin-bottom: 20px;
+    /* Espaço para baixo */
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    /* Sombra escura para dar um tchan no fundo roxo */
+}
+
+/* Título no rodapé */
+.footer-content h2 {
+    margin-bottom: 15px;
+    color: white;
+}
+
+/* Descrição no rodapé */
+.footer-content p {
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.7);
+    /* Branco meio apagadinho (70% de visibilidade) */
+}
+
+/* Caixa dos ícones de rede social (Instagram, etc) */
+.social-links {
+    display: flex;
+    /* Deixa lado a lado */
+    justify-content: center;
+    /* Centraliza no meio da tela */
+    gap: 15px;
+    /* Espaço entre as bolinhas */
+    margin-bottom: 40px;
+    /* Empurra os direitos autorais lá pra baixo */
+}
+
+/* Estilo de cada link/bolinha de rede social */
+.social-links a {
+    display: flex;
+    /* Para centralizar o ícone dentro */
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    /* Fundo branco quase transparente */
+    color: white;
+    border-radius: 50%;
+    /* Transforma em bola */
+    text-decoration: none;
+    /* Sem sublinhado */
+    transition: var(--transition);
+    /* Animação */
+}
+
+/* Hover na rede social */
+.social-links a:hover {
+    transform: translateY(-3px);
+    /* Bolinha sobe 3px */
+    background: var(--orange-main);
+    /* Fundo fica laranja no hover */
+}
+
+/* Linha final (Copyright/Todos os direitos) */
+.footer-bottom {
+    padding-top: 20px;
+    /* Espaço acima do texto */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    /* Cria a linha fininha separando o footer do copyright */
+    font-size: 0.9rem;
+    /* Letrinha miúda */
+    color: rgba(255, 255, 255, 0.5);
+    /* Branco bem apagadinho (50%) */
+}
+
+/* ========================================
+   10. RESPONSIVE DESIGN (Media Queries)
+   ======================================== */
+
+/* Regras para telas menores que 992px (Tablets ou Notebooks pequenos) */
+@media (max-width: 992px) {
+
+    /* Na parte do "Sobre", ao invés de ficar texto de um lado e card de outro... */
+    .presentation-content {
+        flex-direction: column;
+        /* Coloca o texto em cima e os cards embaixo */
+    }
+}
+
+/* Regras para telas menores que 768px (Celulares) */
+@media (max-width: 768px) {
+
+    /* A seção principal da capa precisa mudar bastante pro celular */
+    .hero {
+        flex-direction: column;
+        /* Texto em cima, copo embaixo */
+        text-align: center;
+        /* Centraliza todo o texto */
+        padding-top: 120px;
+        /* Dá espaço pro menu em cima */
+    }
+
+    .hero-content {
+        margin-bottom: 0;
+    }
+
+    /* Os botões no celular ficam melhor empilhados do que lado a lado */
+    .hero-buttons {
+        flex-direction: column;
+        /* Um embaixo do outro */
+        align-items: stretch;
+        /* Estica os botões para ocuparem toda a largura da tela */
+        gap: 15px;
+        /* Espaço de 15px entre eles */
+    }
+
+    /* Reduz um pouco o tamanho da fonte gigante */
+    .hero-content h2 {
+        font-size: 3rem;
+    }
+
+    /* Esconde a imagem do copo gigante da lateral no celular */
+    .hero-image {
+        display: none;
+        /* Oculta a imagem da direita para não bugar a tela */
+    }
+
+    /* E mostra aquela logo específica que tínhamos escondido para o PC */
+    .hero-logo {
+        display: block;
+        /* Torna visível */
+        height: 150px;
+        /* Tamanho ajustado pra celular */
+        margin: 0 auto 30px;
+        /* Centraliza a imagem */
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+        /* Sombra nela */
+        animation: bounce-logo 4s infinite ease-in-out alternate;
+        /* Faz ela flutuar também */
+    }
+
+    /* Menu superior no celular */
+    .navbar {
+        flex-direction: row;
+        /* Volta a ser horizontal (Logo de um lado, hambúrguer do outro) */
+        justify-content: space-between;
+        /* Empurra pros cantos */
+        padding: 15px 5%;
+        gap: 0;
+        /* Remove aquele espaço que tinha no PC */
+    }
+
+    /* Mostra o ícone dos 3 tracinhos (Hambúrguer) */
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    /* Transformação drástica no menu de links pro celular */
+    nav#nav-menu {
+        position: fixed;
+        /* Fixa o menu na tela */
+        top: 70px;
+        /* Coloca logo abaixo da navbar */
+        left: -100%;
+        /* JOGA O MENU PRA FORA DA TELA PELA ESQUERDA (Fica escondido) */
+        width: 100%;
+        /* Ocupa toda a tela de largura */
+        height: calc(100vh - 70px);
+        /* Ocupa o resto da tela pra baixo (100% da tela - tamanho do topo) */
+        display: flex;
+        /* Flexbox */
+        justify-content: center;
+        /* Centraliza os links */
+        align-items: center;
+        /* Centraliza os links */
+        background: rgba(75, 0, 130, 0.98);
+        /* Fundo roxo super sólido pro menu não misturar com o fundo do site */
+        backdrop-filter: blur(15px);
+        /* Desfoque brutal do que tiver atrás */
+        transition: 0.4s ease-in-out;
+        /* Velocidade da animação do menu abrindo e fechando */
+    }
+
+    /* Essa classe é ativada pelo JavaScript quando você clica no botão hambúrguer */
+    nav#nav-menu.active {
+        left: 0;
+        /* Trás o menu de volta pra tela deslizando da esquerda! */
+    }
+
+    /* Os links do menu do celular */
+    .nav-links {
+        flex-direction: column;
+        /* Ficam um embaixo do outro no menu grandão */
+        text-align: center;
+        /* Centralizado */
+        gap: 40px;
+        /* Bem espaçados para o dedo não clicar errado */
+    }
+
+    /* Letra grandona no menu do celular */
+    .nav-links a {
+        font-size: 1.5rem;
+    }
+}
